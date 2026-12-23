@@ -1,0 +1,68 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      start_frame: {description: "First frame", required: true, default: "0"}
+      end_frame: {description: "Last frame (inclusive)", required: true, default: "2991"}
+      chunks: {description: "Parallel chunks", required: true, default: "10"}
+      do_finish: {description: "Encode MP4 after render", required: true, default: "false", type: choice, options: ["false", "true"]}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          s=int("${{ inputs.start_frame }}"); e=int("${{ inputs.end_frame }}"); n=max(1,int("${{ inputs.chunks }}"))
+          total=e-s+1; per=(total+n-1)//n; inc=[]
+          for i in range(n):
+              a=s+i*per; b=min(e,a+per-1)
+              if a<=e: inc.append({"chunk":i,"start":a,"end":b})
+          print("matrix="+json.dumps({"include":inc}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm}
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        run: |
+          date -u +"render_start=%Y-%m-%dT%H:%M:%SZ"
+          node render.mjs frames "${{ matrix.start }}-${{ matrix.end }}"
+          date -u +"render_end=%Y-%m-%dT%H:%M:%SZ"
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: frames/
+          retention-days: 3
+  finish:
+    if: ${{ inputs.do_finish == 'true' }}
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: dl, merge-multiple: false}
+      - name: Merge frames
+        run: |
+          mkdir -p frames
+          find dl -name 'f*.jpg' -exec cp {} frames/ \;
+          ls frames | wc -l
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation
+      - run: bash finish.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pohon-mangga-langit-mp4
+          path: out/pohon-mangga-langit.mp4
+          retention-days: 7
