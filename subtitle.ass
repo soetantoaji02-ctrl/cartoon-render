@@ -1,0 +1,194 @@
+[Script Info]
+Title: Pohon Mangga Langit - subtitle karaoke
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Arial,62,&H00FFFFFF,&H0000FFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,2,60,60,300,1
+Style: Prikitiw,Arial,104,&H00B57BF2,&H00B57BF2,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,4,2,60,60,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.24,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Di {\c&H00FFFFFF&\fscx100\fscy100}atas {\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H00FFFFFF&\fscx100\fscy100}ada
+Dialogue: 0,0:00:00.24,0:00:00.71,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Di {\c&H0000FFFF&\fscx118\fscy118}atas {\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H00FFFFFF&\fscx100\fscy100}ada
+Dialogue: 0,0:00:00.71,0:00:01.18,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Di {\c&H00FFFFFF&\fscx100\fscy100}atas {\c&H0000FFFF&\fscx118\fscy118}awan {\c&H00FFFFFF&\fscx100\fscy100}ada
+Dialogue: 0,0:00:01.18,0:00:01.77,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Di {\c&H00FFFFFF&\fscx100\fscy100}atas {\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H0000FFFF&\fscx118\fscy118}ada
+Dialogue: 0,0:00:01.65,0:00:02.24,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}kampung.
+Dialogue: 0,0:00:02.50,0:00:02.99,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Semua {\c&H00FFFFFF&\fscx100\fscy100}warganya {\c&H00FFFFFF&\fscx100\fscy100}freekitiw.
+Dialogue: 0,0:00:02.99,0:00:03.73,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Semua {\c&H0000FFFF&\fscx118\fscy118}warganya {\c&H00FFFFFF&\fscx100\fscy100}freekitiw.
+Dialogue: 0,0:00:03.73,0:00:04.59,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Semua {\c&H00FFFFFF&\fscx100\fscy100}warganya {\c&H0000FFFF&\fscx118\fscy118}freekitiw.
+Dialogue: 0,0:00:06.04,0:00:06.51,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Awalnya {\c&H00FFFFFF&\fscx100\fscy100}cuma {\c&H00FFFFFF&\fscx100\fscy100}pohon {\c&H00FFFFFF&\fscx100\fscy100}mangga
+Dialogue: 0,0:00:06.51,0:00:06.82,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Awalnya {\c&H0000FFFF&\fscx118\fscy118}cuma {\c&H00FFFFFF&\fscx100\fscy100}pohon {\c&H00FFFFFF&\fscx100\fscy100}mangga
+Dialogue: 0,0:00:06.82,0:00:07.13,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Awalnya {\c&H00FFFFFF&\fscx100\fscy100}cuma {\c&H0000FFFF&\fscx118\fscy118}pohon {\c&H00FFFFFF&\fscx100\fscy100}mangga
+Dialogue: 0,0:00:07.13,0:00:07.56,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Awalnya {\c&H00FFFFFF&\fscx100\fscy100}cuma {\c&H00FFFFFF&\fscx100\fscy100}pohon {\c&H0000FFFF&\fscx118\fscy118}mangga
+Dialogue: 0,0:00:07.44,0:00:07.59,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}di {\c&H00FFFFFF&\fscx100\fscy100}halaman {\c&H00FFFFFF&\fscx100\fscy100}rumah.
+Dialogue: 0,0:00:07.59,0:00:08.06,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}di {\c&H0000FFFF&\fscx118\fscy118}halaman {\c&H00FFFFFF&\fscx100\fscy100}rumah.
+Dialogue: 0,0:00:08.06,0:00:08.49,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}di {\c&H00FFFFFF&\fscx100\fscy100}halaman {\c&H0000FFFF&\fscx118\fscy118}rumah.
+Dialogue: 0,0:00:09.06,0:00:10.08,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Semalam, {\c&H00FFFFFF&\fscx100\fscy100}pohon {\c&H00FFFFFF&\fscx100\fscy100}itu {\c&H00FFFFFF&\fscx100\fscy100}tumbuh
+Dialogue: 0,0:00:10.08,0:00:10.43,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Semalam, {\c&H0000FFFF&\fscx118\fscy118}pohon {\c&H00FFFFFF&\fscx100\fscy100}itu {\c&H00FFFFFF&\fscx100\fscy100}tumbuh
+Dialogue: 0,0:00:10.43,0:00:10.79,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Semalam, {\c&H00FFFFFF&\fscx100\fscy100}pohon {\c&H0000FFFF&\fscx118\fscy118}itu {\c&H00FFFFFF&\fscx100\fscy100}tumbuh
+Dialogue: 0,0:00:10.79,0:00:11.26,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Semalam, {\c&H00FFFFFF&\fscx100\fscy100}pohon {\c&H00FFFFFF&\fscx100\fscy100}itu {\c&H0000FFFF&\fscx118\fscy118}tumbuh
+Dialogue: 0,0:00:11.14,0:00:11.67,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}menembus {\c&H00FFFFFF&\fscx100\fscy100}genteng {\c&H00FFFFFF&\fscx100\fscy100}dan {\c&H00FFFFFF&\fscx100\fscy100}awan,
+Dialogue: 0,0:00:11.67,0:00:12.03,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}menembus {\c&H0000FFFF&\fscx118\fscy118}genteng {\c&H00FFFFFF&\fscx100\fscy100}dan {\c&H00FFFFFF&\fscx100\fscy100}awan,
+Dialogue: 0,0:00:12.03,0:00:12.20,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}menembus {\c&H00FFFFFF&\fscx100\fscy100}genteng {\c&H0000FFFF&\fscx118\fscy118}dan {\c&H00FFFFFF&\fscx100\fscy100}awan,
+Dialogue: 0,0:00:12.20,0:00:12.68,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}menembus {\c&H00FFFFFF&\fscx100\fscy100}genteng {\c&H00FFFFFF&\fscx100\fscy100}dan {\c&H0000FFFF&\fscx118\fscy118}awan,
+Dialogue: 0,0:00:12.83,0:00:13.14,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}sampai {\c&H00FFFFFF&\fscx100\fscy100}pucuknya {\c&H00FFFFFF&\fscx100\fscy100}hilang {\c&H00FFFFFF&\fscx100\fscy100}di
+Dialogue: 0,0:00:13.14,0:00:13.60,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}sampai {\c&H0000FFFF&\fscx118\fscy118}pucuknya {\c&H00FFFFFF&\fscx100\fscy100}hilang {\c&H00FFFFFF&\fscx100\fscy100}di
+Dialogue: 0,0:00:13.60,0:00:13.91,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}sampai {\c&H00FFFFFF&\fscx100\fscy100}pucuknya {\c&H0000FFFF&\fscx118\fscy118}hilang {\c&H00FFFFFF&\fscx100\fscy100}di
+Dialogue: 0,0:00:13.91,0:00:14.18,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}sampai {\c&H00FFFFFF&\fscx100\fscy100}pucuknya {\c&H00FFFFFF&\fscx100\fscy100}hilang {\c&H0000FFFF&\fscx118\fscy118}di
+Dialogue: 0,0:00:14.06,0:00:14.49,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}langit.
+Dialogue: 0,0:00:15.53,0:00:16.07,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Pemiliknya {\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H00FFFFFF&\fscx100\fscy100}langsung {\c&H00FFFFFF&\fscx100\fscy100}memanjat.
+Dialogue: 0,0:00:16.07,0:00:16.34,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pemiliknya {\c&H0000FFFF&\fscx118\fscy118}tidak {\c&H00FFFFFF&\fscx100\fscy100}langsung {\c&H00FFFFFF&\fscx100\fscy100}memanjat.
+Dialogue: 0,0:00:16.34,0:00:16.61,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pemiliknya {\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H0000FFFF&\fscx118\fscy118}langsung {\c&H00FFFFFF&\fscx100\fscy100}memanjat.
+Dialogue: 0,0:00:16.61,0:00:17.14,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pemiliknya {\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H00FFFFFF&\fscx100\fscy100}langsung {\c&H0000FFFF&\fscx118\fscy118}memanjat.
+Dialogue: 0,0:00:17.55,0:00:17.71,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Dia {\c&H00FFFFFF&\fscx100\fscy100}menatap {\c&H00FFFFFF&\fscx100\fscy100}ke {\c&H00FFFFFF&\fscx100\fscy100}atas
+Dialogue: 0,0:00:17.71,0:00:18.17,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H0000FFFF&\fscx118\fscy118}menatap {\c&H00FFFFFF&\fscx100\fscy100}ke {\c&H00FFFFFF&\fscx100\fscy100}atas
+Dialogue: 0,0:00:18.17,0:00:18.32,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}menatap {\c&H0000FFFF&\fscx118\fscy118}ke {\c&H00FFFFFF&\fscx100\fscy100}atas
+Dialogue: 0,0:00:18.32,0:00:18.75,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}menatap {\c&H00FFFFFF&\fscx100\fscy100}ke {\c&H0000FFFF&\fscx118\fscy118}atas
+Dialogue: 0,0:00:18.63,0:00:18.93,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}lama {\c&H00FFFFFF&\fscx100\fscy100}sekali.
+Dialogue: 0,0:00:18.93,0:00:19.52,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}lama {\c&H0000FFFF&\fscx118\fscy118}sekali.
+Dialogue: 0,0:00:20.39,0:00:20.73,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Tangga {\c&H00FFFFFF&\fscx100\fscy100}paling {\c&H00FFFFFF&\fscx100\fscy100}tinggi {\c&H00FFFFFF&\fscx100\fscy100}cuma
+Dialogue: 0,0:00:20.73,0:00:21.07,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tangga {\c&H0000FFFF&\fscx118\fscy118}paling {\c&H00FFFFFF&\fscx100\fscy100}tinggi {\c&H00FFFFFF&\fscx100\fscy100}cuma
+Dialogue: 0,0:00:21.07,0:00:21.41,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tangga {\c&H00FFFFFF&\fscx100\fscy100}paling {\c&H0000FFFF&\fscx118\fscy118}tinggi {\c&H00FFFFFF&\fscx100\fscy100}cuma
+Dialogue: 0,0:00:21.41,0:00:21.87,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tangga {\c&H00FFFFFF&\fscx100\fscy100}paling {\c&H00FFFFFF&\fscx100\fscy100}tinggi {\c&H0000FFFF&\fscx118\fscy118}cuma
+Dialogue: 0,0:00:21.75,0:00:22.09,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}sampai {\c&H00FFFFFF&\fscx100\fscy100}sepertiga {\c&H00FFFFFF&\fscx100\fscy100}batang.
+Dialogue: 0,0:00:22.09,0:00:22.78,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}sampai {\c&H0000FFFF&\fscx118\fscy118}sepertiga {\c&H00FFFFFF&\fscx100\fscy100}batang.
+Dialogue: 0,0:00:22.78,0:00:23.24,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}sampai {\c&H00FFFFFF&\fscx100\fscy100}sepertiga {\c&H0000FFFF&\fscx118\fscy118}batang.
+Dialogue: 0,0:00:24.07,0:00:24.58,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Pohonnya {\c&H00FFFFFF&\fscx100\fscy100}digoyang, {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H00FFFFFF&\fscx100\fscy100}jatuh
+Dialogue: 0,0:00:24.58,0:00:25.30,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pohonnya {\c&H0000FFFF&\fscx118\fscy118}digoyang, {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H00FFFFFF&\fscx100\fscy100}jatuh
+Dialogue: 0,0:00:25.30,0:00:25.47,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pohonnya {\c&H00FFFFFF&\fscx100\fscy100}digoyang, {\c&H0000FFFF&\fscx118\fscy118}yang {\c&H00FFFFFF&\fscx100\fscy100}jatuh
+Dialogue: 0,0:00:25.47,0:00:25.93,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pohonnya {\c&H00FFFFFF&\fscx100\fscy100}digoyang, {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H0000FFFF&\fscx118\fscy118}jatuh
+Dialogue: 0,0:00:25.81,0:00:26.14,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}cuma {\c&H00FFFFFF&\fscx100\fscy100}daun.
+Dialogue: 0,0:00:26.14,0:00:26.43,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}cuma {\c&H0000FFFF&\fscx118\fscy118}daun.
+Dialogue: 0,0:00:26.95,0:00:27.30,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Tapi {\c&H00FFFFFF&\fscx100\fscy100}mangga {\c&H00FFFFFF&\fscx100\fscy100}di {\c&H00FFFFFF&\fscx100\fscy100}pucuknya
+Dialogue: 0,0:00:27.30,0:00:27.65,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tapi {\c&H0000FFFF&\fscx118\fscy118}mangga {\c&H00FFFFFF&\fscx100\fscy100}di {\c&H00FFFFFF&\fscx100\fscy100}pucuknya
+Dialogue: 0,0:00:27.65,0:00:27.83,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tapi {\c&H00FFFFFF&\fscx100\fscy100}mangga {\c&H0000FFFF&\fscx118\fscy118}di {\c&H00FFFFFF&\fscx100\fscy100}pucuknya
+Dialogue: 0,0:00:27.83,0:00:28.48,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tapi {\c&H00FFFFFF&\fscx100\fscy100}mangga {\c&H00FFFFFF&\fscx100\fscy100}di {\c&H0000FFFF&\fscx118\fscy118}pucuknya
+Dialogue: 0,0:00:28.36,0:00:28.89,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}berkilau {\c&H00FFFFFF&\fscx100\fscy100}seperti {\c&H00FFFFFF&\fscx100\fscy100}lampu.
+Dialogue: 0,0:00:28.89,0:00:29.42,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}berkilau {\c&H0000FFFF&\fscx118\fscy118}seperti {\c&H00FFFFFF&\fscx100\fscy100}lampu.
+Dialogue: 0,0:00:29.42,0:00:29.89,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}berkilau {\c&H00FFFFFF&\fscx100\fscy100}seperti {\c&H0000FFFF&\fscx118\fscy118}lampu.
+Dialogue: 0,0:00:30.75,0:00:31.65,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Pikirnya, {\c&H00FFFFFF&\fscx100\fscy100}mangga {\c&H00FFFFFF&\fscx100\fscy100}di {\c&H00FFFFFF&\fscx100\fscy100}atas
+Dialogue: 0,0:00:31.65,0:00:31.99,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pikirnya, {\c&H0000FFFF&\fscx118\fscy118}mangga {\c&H00FFFFFF&\fscx100\fscy100}di {\c&H00FFFFFF&\fscx100\fscy100}atas
+Dialogue: 0,0:00:31.99,0:00:32.16,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pikirnya, {\c&H00FFFFFF&\fscx100\fscy100}mangga {\c&H0000FFFF&\fscx118\fscy118}di {\c&H00FFFFFF&\fscx100\fscy100}atas
+Dialogue: 0,0:00:32.16,0:00:32.62,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Pikirnya, {\c&H00FFFFFF&\fscx100\fscy100}mangga {\c&H00FFFFFF&\fscx100\fscy100}di {\c&H0000FFFF&\fscx118\fscy118}atas
+Dialogue: 0,0:00:32.50,0:00:32.84,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}awan {\c&H00FFFFFF&\fscx100\fscy100}pasti {\c&H00FFFFFF&\fscx100\fscy100}paling {\c&H00FFFFFF&\fscx100\fscy100}manis
+Dialogue: 0,0:00:32.84,0:00:33.19,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H0000FFFF&\fscx118\fscy118}pasti {\c&H00FFFFFF&\fscx100\fscy100}paling {\c&H00FFFFFF&\fscx100\fscy100}manis
+Dialogue: 0,0:00:33.19,0:00:33.53,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H00FFFFFF&\fscx100\fscy100}pasti {\c&H0000FFFF&\fscx118\fscy118}paling {\c&H00FFFFFF&\fscx100\fscy100}manis
+Dialogue: 0,0:00:33.53,0:00:33.99,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H00FFFFFF&\fscx100\fscy100}pasti {\c&H00FFFFFF&\fscx100\fscy100}paling {\c&H0000FFFF&\fscx118\fscy118}manis
+Dialogue: 0,0:00:33.87,0:00:34.51,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}sedunia.
+Dialogue: 0,0:00:35.30,0:00:35.48,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Dia {\c&H00FFFFFF&\fscx100\fscy100}ambil {\c&H00FFFFFF&\fscx100\fscy100}tali {\c&H00FFFFFF&\fscx100\fscy100}dan
+Dialogue: 0,0:00:35.48,0:00:35.85,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H0000FFFF&\fscx118\fscy118}ambil {\c&H00FFFFFF&\fscx100\fscy100}tali {\c&H00FFFFFF&\fscx100\fscy100}dan
+Dialogue: 0,0:00:35.85,0:00:36.23,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}ambil {\c&H0000FFFF&\fscx118\fscy118}tali {\c&H00FFFFFF&\fscx100\fscy100}dan
+Dialogue: 0,0:00:36.23,0:00:36.53,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}ambil {\c&H00FFFFFF&\fscx100\fscy100}tali {\c&H0000FFFF&\fscx118\fscy118}dan
+Dialogue: 0,0:00:36.41,0:00:37.16,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}keranjang, {\c&H00FFFFFF&\fscx100\fscy100}lalu {\c&H00FFFFFF&\fscx100\fscy100}memanjat.
+Dialogue: 0,0:00:37.16,0:00:37.38,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}keranjang, {\c&H0000FFFF&\fscx118\fscy118}lalu {\c&H00FFFFFF&\fscx100\fscy100}memanjat.
+Dialogue: 0,0:00:37.38,0:00:37.84,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}keranjang, {\c&H00FFFFFF&\fscx100\fscy100}lalu {\c&H0000FFFF&\fscx118\fscy118}memanjat.
+Dialogue: 0,0:00:38.96,0:00:39.30,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Sampai {\c&H00FFFFFF&\fscx100\fscy100}kepalanya {\c&H00FFFFFF&\fscx100\fscy100}menembus {\c&H00FFFFFF&\fscx100\fscy100}awan,
+Dialogue: 0,0:00:39.30,0:00:39.99,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sampai {\c&H0000FFFF&\fscx118\fscy118}kepalanya {\c&H00FFFFFF&\fscx100\fscy100}menembus {\c&H00FFFFFF&\fscx100\fscy100}awan,
+Dialogue: 0,0:00:39.99,0:00:40.50,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sampai {\c&H00FFFFFF&\fscx100\fscy100}kepalanya {\c&H0000FFFF&\fscx118\fscy118}menembus {\c&H00FFFFFF&\fscx100\fscy100}awan,
+Dialogue: 0,0:00:40.50,0:00:40.97,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sampai {\c&H00FFFFFF&\fscx100\fscy100}kepalanya {\c&H00FFFFFF&\fscx100\fscy100}menembus {\c&H0000FFFF&\fscx118\fscy118}awan,
+Dialogue: 0,0:00:40.99,0:00:41.14,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}dia {\c&H00FFFFFF&\fscx100\fscy100}melihat {\c&H00FFFFFF&\fscx100\fscy100}kampung {\c&H00FFFFFF&\fscx100\fscy100}itu.
+Dialogue: 0,0:00:41.14,0:00:41.58,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}dia {\c&H0000FFFF&\fscx118\fscy118}melihat {\c&H00FFFFFF&\fscx100\fscy100}kampung {\c&H00FFFFFF&\fscx100\fscy100}itu.
+Dialogue: 0,0:00:41.58,0:00:41.87,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}dia {\c&H00FFFFFF&\fscx100\fscy100}melihat {\c&H0000FFFF&\fscx118\fscy118}kampung {\c&H00FFFFFF&\fscx100\fscy100}itu.
+Dialogue: 0,0:00:41.87,0:00:42.29,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}dia {\c&H00FFFFFF&\fscx100\fscy100}melihat {\c&H00FFFFFF&\fscx100\fscy100}kampung {\c&H0000FFFF&\fscx118\fscy118}itu.
+Dialogue: 0,0:00:43.04,0:00:43.54,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Rumahnya {\c&H00FFFFFF&\fscx100\fscy100}dari {\c&H00FFFFFF&\fscx100\fscy100}awan.
+Dialogue: 0,0:00:43.54,0:00:43.87,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Rumahnya {\c&H0000FFFF&\fscx118\fscy118}dari {\c&H00FFFFFF&\fscx100\fscy100}awan.
+Dialogue: 0,0:00:43.87,0:00:44.32,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Rumahnya {\c&H00FFFFFF&\fscx100\fscy100}dari {\c&H0000FFFF&\fscx118\fscy118}awan.
+Dialogue: 0,0:00:44.74,0:00:45.08,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Warganya {\c&H00FFFFFF&\fscx100\fscy100}botak, {\c&H00FFFFFF&\fscx100\fscy100}pakai {\c&H00FFFFFF&\fscx100\fscy100}headphone,
+Dialogue: 0,0:00:45.08,0:00:45.44,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Warganya {\c&H0000FFFF&\fscx118\fscy118}botak, {\c&H00FFFFFF&\fscx100\fscy100}pakai {\c&H00FFFFFF&\fscx100\fscy100}headphone,
+Dialogue: 0,0:00:45.44,0:00:45.95,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Warganya {\c&H00FFFFFF&\fscx100\fscy100}botak, {\c&H0000FFFF&\fscx118\fscy118}pakai {\c&H00FFFFFF&\fscx100\fscy100}headphone,
+Dialogue: 0,0:00:45.95,0:00:46.58,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Warganya {\c&H00FFFFFF&\fscx100\fscy100}botak, {\c&H00FFFFFF&\fscx100\fscy100}pakai {\c&H0000FFFF&\fscx118\fscy118}headphone,
+Dialogue: 0,0:00:46.74,0:00:47.06,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}syalnya {\c&H00FFFFFF&\fscx100\fscy100}merah {\c&H00FFFFFF&\fscx100\fscy100}muda {\c&H00FFFFFF&\fscx100\fscy100}semua.
+Dialogue: 0,0:00:47.06,0:00:47.39,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}syalnya {\c&H0000FFFF&\fscx118\fscy118}merah {\c&H00FFFFFF&\fscx100\fscy100}muda {\c&H00FFFFFF&\fscx100\fscy100}semua.
+Dialogue: 0,0:00:47.39,0:00:47.72,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}syalnya {\c&H00FFFFFF&\fscx100\fscy100}merah {\c&H0000FFFF&\fscx118\fscy118}muda {\c&H00FFFFFF&\fscx100\fscy100}semua.
+Dialogue: 0,0:00:47.72,0:00:48.17,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}syalnya {\c&H00FFFFFF&\fscx100\fscy100}merah {\c&H00FFFFFF&\fscx100\fscy100}muda {\c&H0000FFFF&\fscx118\fscy118}semua.
+Dialogue: 0,0:00:49.02,0:00:49.15,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Dia {\c&H00FFFFFF&\fscx100\fscy100}menyapa, {\c&H00FFFFFF&\fscx100\fscy100}Permisi, {\c&H00FFFFFF&\fscx100\fscy100}ini
+Dialogue: 0,0:00:49.15,0:00:50.23,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H0000FFFF&\fscx118\fscy118}menyapa, {\c&H00FFFFFF&\fscx100\fscy100}Permisi, {\c&H00FFFFFF&\fscx100\fscy100}ini
+Dialogue: 0,0:00:50.23,0:00:50.98,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}menyapa, {\c&H0000FFFF&\fscx118\fscy118}Permisi, {\c&H00FFFFFF&\fscx100\fscy100}ini
+Dialogue: 0,0:00:50.98,0:00:51.42,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}menyapa, {\c&H00FFFFFF&\fscx100\fscy100}Permisi, {\c&H0000FFFF&\fscx118\fscy118}ini
+Dialogue: 0,0:00:51.30,0:00:51.62,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}kampung {\c&H00FFFFFF&\fscx100\fscy100}apa? {\c&H00FFFFFF&\fscx100\fscy100}Jawab {\c&H00FFFFFF&\fscx100\fscy100}mereka
+Dialogue: 0,0:00:51.62,0:00:52.80,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}kampung {\c&H0000FFFF&\fscx118\fscy118}apa? {\c&H00FFFFFF&\fscx100\fscy100}Jawab {\c&H00FFFFFF&\fscx100\fscy100}mereka
+Dialogue: 0,0:00:52.80,0:00:53.03,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}kampung {\c&H00FFFFFF&\fscx100\fscy100}apa? {\c&H0000FFFF&\fscx118\fscy118}Jawab {\c&H00FFFFFF&\fscx100\fscy100}mereka
+Dialogue: 0,0:00:53.03,0:00:53.51,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}kampung {\c&H00FFFFFF&\fscx100\fscy100}apa? {\c&H00FFFFFF&\fscx100\fscy100}Jawab {\c&H0000FFFF&\fscx118\fscy118}mereka
+Dialogue: 0,0:00:53.39,0:00:53.62,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}cuma {\c&H00FFFFFF&\fscx100\fscy100}satu {\c&H00FFFFFF&\fscx100\fscy100}suara.
+Dialogue: 0,0:00:53.62,0:00:53.86,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}cuma {\c&H0000FFFF&\fscx118\fscy118}satu {\c&H00FFFFFF&\fscx100\fscy100}suara.
+Dialogue: 0,0:00:53.86,0:00:54.21,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}cuma {\c&H00FFFFFF&\fscx100\fscy100}satu {\c&H0000FFFF&\fscx118\fscy118}suara.
+Dialogue: 0,0:00:54.70,0:00:56.86,Prikitiw,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx125\fscy125)\t(140,260,\fscx108\fscy108)}PRIKITIW!
+Dialogue: 0,0:00:58.19,0:00:58.31,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Dia {\c&H00FFFFFF&\fscx100\fscy100}tanya {\c&H00FFFFFF&\fscx100\fscy100}lagi, {\c&H00FFFFFF&\fscx100\fscy100}Kalian
+Dialogue: 0,0:00:58.31,0:00:58.56,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H0000FFFF&\fscx118\fscy118}tanya {\c&H00FFFFFF&\fscx100\fscy100}lagi, {\c&H00FFFFFF&\fscx100\fscy100}Kalian
+Dialogue: 0,0:00:58.56,0:00:59.59,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}tanya {\c&H0000FFFF&\fscx118\fscy118}lagi, {\c&H00FFFFFF&\fscx100\fscy100}Kalian
+Dialogue: 0,0:00:59.59,0:01:00.03,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}tanya {\c&H00FFFFFF&\fscx100\fscy100}lagi, {\c&H0000FFFF&\fscx118\fscy118}Kalian
+Dialogue: 0,0:00:59.91,0:01:00.22,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}tinggal {\c&H00FFFFFF&\fscx100\fscy100}di {\c&H00FFFFFF&\fscx100\fscy100}sini?
+Dialogue: 0,0:01:00.22,0:01:00.38,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}tinggal {\c&H0000FFFF&\fscx118\fscy118}di {\c&H00FFFFFF&\fscx100\fscy100}sini?
+Dialogue: 0,0:01:00.38,0:01:00.82,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}tinggal {\c&H00FFFFFF&\fscx100\fscy100}di {\c&H0000FFFF&\fscx118\fscy118}sini?
+Dialogue: 0,0:01:01.46,0:01:03.62,Prikitiw,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx125\fscy125)\t(140,260,\fscx108\fscy108)}PRIKITIW!
+Dialogue: 0,0:01:04.57,0:01:04.98,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Memangnya {\c&H00FFFFFF&\fscx100\fscy100}kalian {\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H00FFFFFF&\fscx100\fscy100}kerja?
+Dialogue: 0,0:01:04.98,0:01:05.25,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Memangnya {\c&H0000FFFF&\fscx118\fscy118}kalian {\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H00FFFFFF&\fscx100\fscy100}kerja?
+Dialogue: 0,0:01:05.25,0:01:05.53,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Memangnya {\c&H00FFFFFF&\fscx100\fscy100}kalian {\c&H0000FFFF&\fscx118\fscy118}tidak {\c&H00FFFFFF&\fscx100\fscy100}kerja?
+Dialogue: 0,0:01:05.53,0:01:05.92,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Memangnya {\c&H00FFFFFF&\fscx100\fscy100}kalian {\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H0000FFFF&\fscx118\fscy118}kerja?
+Dialogue: 0,0:01:06.62,0:01:07.70,Prikitiw,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx125\fscy125)\t(140,260,\fscx108\fscy108)}PRIKITIW!
+Dialogue: 0,0:01:07.70,0:01:08.78,Prikitiw,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx125\fscy125)\t(140,260,\fscx108\fscy108)}PRIKITIW!
+Dialogue: 0,0:01:09.82,0:01:10.13,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Sambil {\c&H00FFFFFF&\fscx100\fscy100}menggeleng {\c&H00FFFFFF&\fscx100\fscy100}santai, {\c&H00FFFFFF&\fscx100\fscy100}seperti
+Dialogue: 0,0:01:10.13,0:01:10.59,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sambil {\c&H0000FFFF&\fscx118\fscy118}menggeleng {\c&H00FFFFFF&\fscx100\fscy100}santai, {\c&H00FFFFFF&\fscx100\fscy100}seperti
+Dialogue: 0,0:01:10.59,0:01:10.90,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sambil {\c&H00FFFFFF&\fscx100\fscy100}menggeleng {\c&H0000FFFF&\fscx118\fscy118}santai, {\c&H00FFFFFF&\fscx100\fscy100}seperti
+Dialogue: 0,0:01:10.90,0:01:11.48,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sambil {\c&H00FFFFFF&\fscx100\fscy100}menggeleng {\c&H00FFFFFF&\fscx100\fscy100}santai, {\c&H0000FFFF&\fscx118\fscy118}seperti
+Dialogue: 0,0:01:11.36,0:01:11.67,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}orang {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H00FFFFFF&\fscx100\fscy100}hidupnya {\c&H00FFFFFF&\fscx100\fscy100}bebas
+Dialogue: 0,0:01:11.67,0:01:11.83,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}orang {\c&H0000FFFF&\fscx118\fscy118}yang {\c&H00FFFFFF&\fscx100\fscy100}hidupnya {\c&H00FFFFFF&\fscx100\fscy100}bebas
+Dialogue: 0,0:01:11.83,0:01:12.29,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}orang {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H0000FFFF&\fscx118\fscy118}hidupnya {\c&H00FFFFFF&\fscx100\fscy100}bebas
+Dialogue: 0,0:01:12.29,0:01:12.72,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}orang {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H00FFFFFF&\fscx100\fscy100}hidupnya {\c&H0000FFFF&\fscx118\fscy118}bebas
+Dialogue: 0,0:01:12.60,0:01:13.19,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}sekali.
+Dialogue: 0,0:01:14.34,0:01:14.63,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Tapi {\c&H00FFFFFF&\fscx100\fscy100}malamnya, {\c&H00FFFFFF&\fscx100\fscy100}mereka {\c&H00FFFFFF&\fscx100\fscy100}berlari
+Dialogue: 0,0:01:14.63,0:01:15.07,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tapi {\c&H0000FFFF&\fscx118\fscy118}malamnya, {\c&H00FFFFFF&\fscx100\fscy100}mereka {\c&H00FFFFFF&\fscx100\fscy100}berlari
+Dialogue: 0,0:01:15.07,0:01:15.50,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tapi {\c&H00FFFFFF&\fscx100\fscy100}malamnya, {\c&H0000FFFF&\fscx118\fscy118}mereka {\c&H00FFFFFF&\fscx100\fscy100}berlari
+Dialogue: 0,0:01:15.50,0:01:16.06,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Tapi {\c&H00FFFFFF&\fscx100\fscy100}malamnya, {\c&H00FFFFFF&\fscx100\fscy100}mereka {\c&H0000FFFF&\fscx118\fscy118}berlari
+Dialogue: 0,0:01:15.94,0:01:16.08,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}ke {\c&H00FFFFFF&\fscx100\fscy100}sana {\c&H00FFFFFF&\fscx100\fscy100}kemari.
+Dialogue: 0,0:01:16.08,0:01:16.37,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}ke {\c&H0000FFFF&\fscx118\fscy118}sana {\c&H00FFFFFF&\fscx100\fscy100}kemari.
+Dialogue: 0,0:01:16.37,0:01:16.93,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}ke {\c&H00FFFFFF&\fscx100\fscy100}sana {\c&H0000FFFF&\fscx118\fscy118}kemari.
+Dialogue: 0,0:01:17.00,0:01:17.61,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Menggeser {\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H00FFFFFF&\fscx100\fscy100}hujan, {\c&H00FFFFFF&\fscx100\fscy100}menambal
+Dialogue: 0,0:01:17.61,0:01:18.02,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Menggeser {\c&H0000FFFF&\fscx118\fscy118}awan {\c&H00FFFFFF&\fscx100\fscy100}hujan, {\c&H00FFFFFF&\fscx100\fscy100}menambal
+Dialogue: 0,0:01:18.02,0:01:18.42,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Menggeser {\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H0000FFFF&\fscx118\fscy118}hujan, {\c&H00FFFFFF&\fscx100\fscy100}menambal
+Dialogue: 0,0:01:18.42,0:01:19.16,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Menggeser {\c&H00FFFFFF&\fscx100\fscy100}awan {\c&H00FFFFFF&\fscx100\fscy100}hujan, {\c&H0000FFFF&\fscx118\fscy118}menambal
+Dialogue: 0,0:01:19.03,0:01:19.44,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}langit {\c&H00FFFFFF&\fscx100\fscy100}bocor, {\c&H00FFFFFF&\fscx100\fscy100}lembur {\c&H00FFFFFF&\fscx100\fscy100}sampai
+Dialogue: 0,0:01:19.44,0:01:20.10,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}langit {\c&H0000FFFF&\fscx118\fscy118}bocor, {\c&H00FFFFFF&\fscx100\fscy100}lembur {\c&H00FFFFFF&\fscx100\fscy100}sampai
+Dialogue: 0,0:01:20.10,0:01:20.43,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}langit {\c&H00FFFFFF&\fscx100\fscy100}bocor, {\c&H0000FFFF&\fscx118\fscy118}lembur {\c&H00FFFFFF&\fscx100\fscy100}sampai
+Dialogue: 0,0:01:20.43,0:01:20.88,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}langit {\c&H00FFFFFF&\fscx100\fscy100}bocor, {\c&H00FFFFFF&\fscx100\fscy100}lembur {\c&H0000FFFF&\fscx118\fscy118}sampai
+Dialogue: 0,0:01:20.76,0:01:21.09,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}pagi {\c&H00FFFFFF&\fscx100\fscy100}supaya {\c&H00FFFFFF&\fscx100\fscy100}besok {\c&H00FFFFFF&\fscx100\fscy100}bumi
+Dialogue: 0,0:01:21.09,0:01:21.42,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}pagi {\c&H0000FFFF&\fscx118\fscy118}supaya {\c&H00FFFFFF&\fscx100\fscy100}besok {\c&H00FFFFFF&\fscx100\fscy100}bumi
+Dialogue: 0,0:01:21.42,0:01:21.75,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}pagi {\c&H00FFFFFF&\fscx100\fscy100}supaya {\c&H0000FFFF&\fscx118\fscy118}besok {\c&H00FFFFFF&\fscx100\fscy100}bumi
+Dialogue: 0,0:01:21.75,0:01:22.19,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}pagi {\c&H00FFFFFF&\fscx100\fscy100}supaya {\c&H00FFFFFF&\fscx100\fscy100}besok {\c&H0000FFFF&\fscx118\fscy118}bumi
+Dialogue: 0,0:01:22.07,0:01:22.40,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}tidak {\c&H00FFFFFF&\fscx100\fscy100}kehujanan {\c&H00FFFFFF&\fscx100\fscy100}pas {\c&H00FFFFFF&\fscx100\fscy100}orang
+Dialogue: 0,0:01:22.40,0:01:23.06,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H0000FFFF&\fscx118\fscy118}kehujanan {\c&H00FFFFFF&\fscx100\fscy100}pas {\c&H00FFFFFF&\fscx100\fscy100}orang
+Dialogue: 0,0:01:23.06,0:01:23.22,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H00FFFFFF&\fscx100\fscy100}kehujanan {\c&H0000FFFF&\fscx118\fscy118}pas {\c&H00FFFFFF&\fscx100\fscy100}orang
+Dialogue: 0,0:01:23.22,0:01:23.67,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}tidak {\c&H00FFFFFF&\fscx100\fscy100}kehujanan {\c&H00FFFFFF&\fscx100\fscy100}pas {\c&H0000FFFF&\fscx118\fscy118}orang
+Dialogue: 0,0:01:23.55,0:01:24.04,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}menjemur {\c&H00FFFFFF&\fscx100\fscy100}pakaian.
+Dialogue: 0,0:01:24.04,0:01:24.49,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}menjemur {\c&H0000FFFF&\fscx118\fscy118}pakaian.
+Dialogue: 0,0:01:25.37,0:01:26.32,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Ternyata, {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H00FFFFFF&\fscx100\fscy100}kelihatan {\c&H00FFFFFF&\fscx100\fscy100}bebas
+Dialogue: 0,0:01:26.32,0:01:26.50,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Ternyata, {\c&H0000FFFF&\fscx118\fscy118}yang {\c&H00FFFFFF&\fscx100\fscy100}kelihatan {\c&H00FFFFFF&\fscx100\fscy100}bebas
+Dialogue: 0,0:01:26.50,0:01:27.20,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Ternyata, {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H0000FFFF&\fscx118\fscy118}kelihatan {\c&H00FFFFFF&\fscx100\fscy100}bebas
+Dialogue: 0,0:01:27.20,0:01:27.68,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Ternyata, {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H00FFFFFF&\fscx100\fscy100}kelihatan {\c&H0000FFFF&\fscx118\fscy118}bebas
+Dialogue: 0,0:01:27.56,0:01:27.91,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}itu {\c&H00FFFFFF&\fscx100\fscy100}justru {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H00FFFFFF&\fscx100\fscy100}paling
+Dialogue: 0,0:01:27.91,0:01:28.27,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}itu {\c&H0000FFFF&\fscx118\fscy118}justru {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H00FFFFFF&\fscx100\fscy100}paling
+Dialogue: 0,0:01:28.27,0:01:28.44,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}itu {\c&H00FFFFFF&\fscx100\fscy100}justru {\c&H0000FFFF&\fscx118\fscy118}yang {\c&H00FFFFFF&\fscx100\fscy100}paling
+Dialogue: 0,0:01:28.44,0:01:28.92,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}itu {\c&H00FFFFFF&\fscx100\fscy100}justru {\c&H00FFFFFF&\fscx100\fscy100}yang {\c&H0000FFFF&\fscx118\fscy118}paling
+Dialogue: 0,0:01:28.80,0:01:29.27,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}capek.
+Dialogue: 0,0:01:30.45,0:01:30.60,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Dia {\c&H00FFFFFF&\fscx100\fscy100}turun {\c&H00FFFFFF&\fscx100\fscy100}membawa {\c&H00FFFFFF&\fscx100\fscy100}satu
+Dialogue: 0,0:01:30.60,0:01:30.89,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H0000FFFF&\fscx118\fscy118}turun {\c&H00FFFFFF&\fscx100\fscy100}membawa {\c&H00FFFFFF&\fscx100\fscy100}satu
+Dialogue: 0,0:01:30.89,0:01:31.34,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}turun {\c&H0000FFFF&\fscx118\fscy118}membawa {\c&H00FFFFFF&\fscx100\fscy100}satu
+Dialogue: 0,0:01:31.34,0:01:31.75,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Dia {\c&H00FFFFFF&\fscx100\fscy100}turun {\c&H00FFFFFF&\fscx100\fscy100}membawa {\c&H0000FFFF&\fscx118\fscy118}satu
+Dialogue: 0,0:01:31.63,0:01:31.92,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}mangga {\c&H00FFFFFF&\fscx100\fscy100}awan.
+Dialogue: 0,0:01:31.92,0:01:32.34,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}mangga {\c&H0000FFFF&\fscx118\fscy118}awan.
+Dialogue: 0,0:01:32.91,0:01:33.22,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}Sejak {\c&H00FFFFFF&\fscx100\fscy100}itu, {\c&H00FFFFFF&\fscx100\fscy100}setiap {\c&H00FFFFFF&\fscx100\fscy100}hujan
+Dialogue: 0,0:01:33.22,0:01:33.70,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sejak {\c&H0000FFFF&\fscx118\fscy118}itu, {\c&H00FFFFFF&\fscx100\fscy100}setiap {\c&H00FFFFFF&\fscx100\fscy100}hujan
+Dialogue: 0,0:01:33.70,0:01:34.08,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sejak {\c&H00FFFFFF&\fscx100\fscy100}itu, {\c&H0000FFFF&\fscx118\fscy118}setiap {\c&H00FFFFFF&\fscx100\fscy100}hujan
+Dialogue: 0,0:01:34.08,0:01:34.59,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}Sejak {\c&H00FFFFFF&\fscx100\fscy100}itu, {\c&H00FFFFFF&\fscx100\fscy100}setiap {\c&H0000FFFF&\fscx118\fscy118}hujan
+Dialogue: 0,0:01:34.47,0:01:35.05,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}turun, {\c&H00FFFFFF&\fscx100\fscy100}dari {\c&H00FFFFFF&\fscx100\fscy100}langit {\c&H00FFFFFF&\fscx100\fscy100}terdengar
+Dialogue: 0,0:01:35.05,0:01:35.39,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}turun, {\c&H0000FFFF&\fscx118\fscy118}dari {\c&H00FFFFFF&\fscx100\fscy100}langit {\c&H00FFFFFF&\fscx100\fscy100}terdengar
+Dialogue: 0,0:01:35.39,0:01:35.73,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}turun, {\c&H00FFFFFF&\fscx100\fscy100}dari {\c&H0000FFFF&\fscx118\fscy118}langit {\c&H00FFFFFF&\fscx100\fscy100}terdengar
+Dialogue: 0,0:01:35.73,0:01:36.36,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}turun, {\c&H00FFFFFF&\fscx100\fscy100}dari {\c&H00FFFFFF&\fscx100\fscy100}langit {\c&H0000FFFF&\fscx118\fscy118}terdengar
+Dialogue: 0,0:01:36.24,0:01:36.58,Karaoke,,0,0,0,,{\c&H0000FFFF&\fscx118\fscy118}suara {\c&H00FFFFFF&\fscx100\fscy100}samar.
+Dialogue: 0,0:01:36.58,0:01:37.04,Karaoke,,0,0,0,,{\c&H00FFFFFF&\fscx100\fscy100}suara {\c&H0000FFFF&\fscx118\fscy118}samar.
+Dialogue: 0,0:01:37.63,0:01:39.70,Prikitiw,,0,0,0,,{\fscx40\fscy40\t(0,140,\fscx125\fscy125)\t(140,260,\fscx108\fscy108)}PRIKITIW!
