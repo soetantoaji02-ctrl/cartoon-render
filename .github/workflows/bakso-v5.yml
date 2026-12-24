@@ -1,0 +1,96 @@
+name: bakso-v5
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/bakso-v5.yml"
+      - "bakso-v5-github.zip"
+permissions:
+  contents: write
+jobs:
+  render-bakso-v5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip bakso v5 package
+        run: unzip -o bakso-v5-github.zip
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Record runner info
+        run: |
+          mkdir -p bakso-v5/result .tmp
+          {
+            echo "run_id=${{ github.run_id }}"
+            echo "sha=${{ github.sha }}"
+            echo "runner_os=${{ runner.os }}"
+            nproc | sed 's/^/cpus=/'
+            node --version | sed 's/^/node=/'
+            python3 --version | sed 's/^/python=/'
+          } > bakso-v5/result/timing.txt
+          cat bakso-v5/result/timing.txt
+      - name: npm install
+        working-directory: bakso-v5/engine
+        run: |
+          s=$(date +%s)
+          npm install --no-audit --no-fund
+          echo "npm_install_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+      - name: Fetch bakso assets
+        working-directory: bakso-v5/engine
+        run: |
+          s=$(date +%s)
+          python3 -X utf8 ../tools/fetch_assets.py ../bakso.picks.json --to public/assets
+          echo "fetch_assets_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+          du -sm public/assets | awk '{print "assets_mb="$1}' >> ../result/timing.txt
+      - name: Render bakso v5 video 3s
+        id: render
+        continue-on-error: true
+        timeout-minutes: 75
+        working-directory: bakso-v5/engine
+        env:
+          TMPDIR: ${{ github.workspace }}/.tmp
+        run: |
+          set -o pipefail
+          mkdir -p ../result
+          s=$(date +%s)
+          npx remotion render src/index.ts bakso-gerak ../result/bakso-v5-gerak.mp4 --codec=h264 --timeout=240000 --concurrency=1 2>&1 | tee ../result/render.log
+          code=${PIPESTATUS[0]}
+          echo "render_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+          echo "render_exit=$code" >> ../result/timing.txt
+          ls -la ../result/ || true
+          exit $code
+      - name: Collect result and middle still
+        if: always()
+        run: |
+          if [ -f bakso-v5/result/bakso-v5-gerak.mp4 ]; then
+            stat -c 'video_bytes=%s' bakso-v5/result/bakso-v5-gerak.mp4 >> bakso-v5/result/timing.txt
+            ffmpeg -v error -y -ss 1.5 -i bakso-v5/result/bakso-v5-gerak.mp4 -frames:v 1 bakso-v5/result/bakso-v5-tengah.jpg || true
+            if [ -f bakso-v5/result/bakso-v5-tengah.jpg ]; then
+              stat -c 'still_bytes=%s' bakso-v5/result/bakso-v5-tengah.jpg >> bakso-v5/result/timing.txt
+            fi
+          fi
+          tail -50 bakso-v5/result/render.log > bakso-v5/result/render-tail.log 2>/dev/null || true
+          cat bakso-v5/result/timing.txt >> "$GITHUB_STEP_SUMMARY"
+          cat bakso-v5/result/timing.txt
+          ls -la bakso-v5/result/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bakso-v5
+          path: bakso-v5/result/
+      - name: Commit result to branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan bakso-v5-result
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f bakso-v5/result/
+          git commit -m "bakso v5 result run ${{ github.run_id }}" || echo "nothing to commit"
+          git push -f origin bakso-v5-result
+      - name: Fail if render failed
+        if: steps.render.outcome == 'failure'
+        run: exit 1
