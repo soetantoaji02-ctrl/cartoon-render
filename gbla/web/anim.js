@@ -31,7 +31,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9fc7e8);
 scene.fog = new THREE.Fog(0x9fc7e8, 250, 560);
 
-const camera = new THREE.PerspectiveCamera(33, RW / RH, 0.5, 900);
+const PORTRAIT = RH > RW;
+const camera = new THREE.PerspectiveCamera(PORTRAIT ? 52 : 33, RW / RH, 0.5, 1200);
 
 scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x5a5a4a, 1.15));
 const sun = new THREE.DirectionalLight(0xfff2df, 2.6);
@@ -796,7 +797,7 @@ function signTexture(title, lines, accent) {
   ctx.font = 'bold 92px Arial';
   const words = title.split('\n');
   words.forEach((w, i) => ctx.fillText(w, 512, 150 + i * 105));
-  ctx.font = 'bold 54px Arial';
+  ctx.font = `bold ${PORTRAIT ? 56 : 54}px Arial`;
   lines.forEach((ln, i) => {
     ctx.fillStyle = ln.color || '#ffd94d';
     ctx.fillText(ln.text, 512, 150 + words.length * 105 + 30 + i * 72);
@@ -999,16 +1000,23 @@ function drawCast(t, hook) {
 }
 
 // ---------- kamera & langit per beat ----------
-// [detik, azimuth, elevasi, jarak, lookY]
+// [detik, azimuth, elevasi, jarak, lookY, lookX, lookZ]
+// Gerakan bervariasi: sapuan lebar, push-in dekat, sudut rendah, top-down.
 const CAM = [
-  [0, -42, 35, 176, 3], [8, -28, 30, 158, 4],
-  [12, -58, 27, 172, 2], [22, -18, 21, 152, 2],
-  [32, 28, 15, 168, 5], [42, -38, 31, 178, 2],
-  [56, -52, 30, 182, 3], [66, -20, 24, 176, 4],
-  [76, 18, 26, 180, 6], [86, -42, 34, 176, 3],
-  [92, -15, 28, 172, 3], [96, 0, 15, 198, 9],
-  [104, -24, 23, 184, 5], [112, 30, 29, 178, 4],
-  [120, -42, 33, 166, 3],
+  [0, -72, 17, 214, 4, 0, 0], [4, -38, 25, 148, 4, 0, 0],
+  [8, -8, 39, 118, 2, 0, 0],
+  [12, -82, 10, 122, 2, -10, 0], [18, -30, 13, 92, 2, 0, 6],
+  [24, 22, 31, 162, 3, 0, 0],
+  [30, 18, 14, 96, 8, -6, 20], [36, 12, 46, 192, 0, 0, 0],
+  [42, -62, 16, 108, 2, 0, 0], [48, -14, 8, 74, 3, 6, 4],
+  [55, 36, 29, 172, 3, 0, 0],
+  [60, 72, 17, 102, 3, 10, 0], [66, 18, 11, 88, 5, 0, 8],
+  [72, -36, 25, 138, 5, 0, 0], [78, -78, 31, 166, 5, 0, 0],
+  [84, -18, 41, 148, 6, 0, 0], [90, 26, 19, 128, 3, 0, 0],
+  [94, 0, 10, 152, 9, 0, 10], [98, 0, 15, 108, 9, 0, 12],
+  [103, -32, 23, 176, 5, 0, 0], [108, 32, 15, 138, 4, 0, 0],
+  [113, 68, 31, 192, 3, 0, 0], [117, 8, 23, 148, 3, 0, 0],
+  [120, -42, 33, 164, 3, 0, 0],
 ];
 const SKY = [
   [0, 0xa8d8f0, 2.7], [22, 0xb0dcf2, 2.7], [32, 0xf2c48d, 2.2],
@@ -1062,12 +1070,13 @@ function phraseAt(t) {
   return null;
 }
 const subCanvas = document.createElement('canvas');
-subCanvas.width = 1600; subCanvas.height = 900;
+const SW = PORTRAIT ? 900 : 1600, SH = PORTRAIT ? 1600 : 900;
+subCanvas.width = SW; subCanvas.height = SH;
 const subCtx = subCanvas.getContext('2d');
 const subTex = new THREE.CanvasTexture(subCanvas);
 subTex.colorSpace = THREE.SRGBColorSpace;
 const subPlane = new THREE.Mesh(
-  new THREE.PlaneGeometry(10.54, 5.93),
+  new THREE.PlaneGeometry(2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 10 * (RW / RH), 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 10),
   new THREE.MeshBasicMaterial({ map: subTex, transparent: true, depthTest: false, depthWrite: false })
 );
 subPlane.position.z = -10;
@@ -1102,10 +1111,10 @@ function drawPopup(ctx, t) {
   const fade = Math.min(1, (b - t) / 0.35);
   ctx.save();
   ctx.globalAlpha = fade;
-  ctx.translate(800, 150);
+  ctx.translate(SW / 2, PORTRAIT ? 230 : 150);
   ctx.rotate(-0.02);
   ctx.scale(scale, scale);
-  ctx.font = 'bold 64px Arial';
+  ctx.font = `bold ${PORTRAIT ? 54 : 64}px Arial`;
   const w = ctx.measureText(text).width + 72;
   ctx.fillStyle = bg;
   ctx.beginPath();
@@ -1131,25 +1140,26 @@ function drawSubtitle(t) {
   if (key === subKey) return;
   subKey = key;
   const ctx = subCtx;
-  ctx.clearRect(0, 0, 1600, 900);
+  ctx.clearRect(0, 0, SW, SH);
   if (cur) {
     const words = cur.text.split(' ');
     const active = Math.min(words.length - 1, Math.floor(cur.k * words.length));
     // pecah jadi baris maks 7 kata, tampilkan jendela di sekitar kata aktif
     const lines = [];
-    for (let i = 0; i < words.length; i += 7) lines.push(words.slice(i, i + 7));
-    const lineIdx = Math.floor(active / 7);
+    const perLine = PORTRAIT ? 4 : 7;
+    for (let i = 0; i < words.length; i += perLine) lines.push(words.slice(i, i + perLine));
+    const lineIdx = Math.floor(active / perLine);
     const show = lines.slice(Math.max(0, lineIdx - 0), lineIdx + 2);
-    ctx.font = 'bold 54px Arial';
+    ctx.font = `bold ${PORTRAIT ? 56 : 54}px Arial`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     show.forEach((line, li) => {
       const widths = line.map((w) => ctx.measureText(w + ' ').width);
       const totalW = widths.reduce((a, b) => a + b, 0);
-      let x = 800 - totalW / 2;
-      const y = 790 + li * 68 - (show.length - 1) * 34;
+      let x = SW / 2 - totalW / 2;
+      const y = (PORTRAIT ? SH - 300 : 790) + li * 72 - (show.length - 1) * 36;
       line.forEach((w, wi) => {
-        const globalIdx = (Math.max(0, lineIdx) + li) * 7 + wi;
+        const globalIdx = (Math.max(0, lineIdx) + li) * perLine + wi;
         ctx.lineWidth = 10;
         ctx.strokeStyle = 'rgba(10,14,24,0.92)';
         ctx.strokeText(w, x, y);
@@ -1323,16 +1333,18 @@ function setTime(rt) {
   }
 
   // kamera & langit
-  const az = THREE.MathUtils.degToRad(keyLerp(CAM, t, 1));
-  const el = THREE.MathUtils.degToRad(keyLerp(CAM, t, 2));
-  const dist = keyLerp(CAM, t, 3);
+  const az = THREE.MathUtils.degToRad(keyLerp(CAM, t, 1) + Math.sin(t * 0.45) * 1.4);
+  const el = THREE.MathUtils.degToRad(keyLerp(CAM, t, 2) + Math.sin(t * 0.33 + 1) * 0.8);
+  const dist = keyLerp(CAM, t, 3) * (PORTRAIT ? 1.42 : 1) * (1 + Math.sin(t * 0.28) * 0.012);
   const lookY = keyLerp(CAM, t, 4);
+  const lookX = keyLerp(CAM, t, 5);
+  const lookZ = keyLerp(CAM, t, 6);
   camera.position.set(
-    Math.sin(az) * Math.cos(el) * dist,
+    lookX + Math.sin(az) * Math.cos(el) * dist,
     Math.sin(el) * dist,
-    Math.cos(az) * Math.cos(el) * dist
+    lookZ + Math.cos(az) * Math.cos(el) * dist
   );
-  camera.lookAt(0, lookY, 0);
+  camera.lookAt(lookX, lookY, lookZ);
   drawCast(t, hook);
   updateEnv(t, hook);
   drawSubtitle(rt);
