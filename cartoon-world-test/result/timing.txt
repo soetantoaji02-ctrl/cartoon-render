@@ -1,0 +1,16 @@
+run_id=51572167005
+sha=0f4edd4c6dbe77b7ee3c743165d5556c3c5478df
+runner_os=Linux
+cpus=4
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1531       12699          46        2110       14451
+node=v20.20.2
+python=Python 3.12.16
+npm_install_s=3
+fetch_assets_s=21
+assets_mb=112
+assets_files=157
+render_s=367
+render_exit=0
+frame_file=cartoon-world-test/engine/out/neon/element-0.jpeg
+frame_bytes=159305

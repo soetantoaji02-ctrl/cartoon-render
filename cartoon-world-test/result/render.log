@@ -1,0 +1,57 @@
+[90mDownloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell[39m
+Getting Headless Shell - 9.6 Mb/108 Mb
+Getting Headless Shell - 19.1 Mb/108 Mb
+Getting Headless Shell - 28.6 Mb/108 Mb
+Getting Headless Shell - 38.2 Mb/108 Mb
+Getting Headless Shell - 47.7 Mb/108 Mb
+Getting Headless Shell - 57.3 Mb/108 Mb
+Getting Headless Shell - 66.8 Mb/108 Mb
+Getting Headless Shell - 76.4 Mb/108 Mb
+Getting Headless Shell - 85.9 Mb/108 Mb
+Getting Headless Shell - 95.5 Mb/108 Mb
+Getting Headless Shell - 105 Mb/108 Mb
+Got Headless Shell
+Bundling 6%
+Bundling 24%
+Bundling 38%
+Bundling 51%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Copying public dir 11.3 MB
+Copying public dir 17 MB
+Copying public dir 20.7 MB
+Copying public dir 24.7 MB
+Copying public dir 29.8 MB
+Copying public dir 37.6 MB
+Copying public dir 48.4 MB
+Copying public dir 49.5 MB
+Copying public dir 55.2 MB
+Copying public dir 67.8 MB
+Copying public dir 76.1 MB
+Copying public dir 78.6 MB
+Copying public dir 82.2 MB
+Copying public dir 85.1 MB
+Copying public dir 86.1 MB
+Copying public dir 86.8 MB
+Copying public dir 88.1 MB
+Copying public dir 88.8 MB
+Copying public dir 90.1 MB
+Copying public dir 90.8 MB
+Copying public dir 92.5 MB
+Copying public dir 94.5 MB
+Copying public dir 106.3 MB
+Getting compositions
+⚡️ Cached bundle. Subsequent renders will be faster.
+Getting compositions
+[90mComposition          neon-stills[39m
+[90mCodec                h264[39m
+[90mOutput               out/neon[39m
+[90mConcurrency          1x[39m
+Rendered 1/1
+[34m▶ /home/runner/work/cartoon-render/cartoon-render/cartoon-world-test/engine/out/neon[39m
