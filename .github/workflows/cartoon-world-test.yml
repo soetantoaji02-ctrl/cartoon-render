@@ -1,0 +1,99 @@
+name: cartoon-world-test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cartoon-world-test.yml"
+      - "cartoon-world-test/**"
+      - "cartoon-world-github-test.zip"
+permissions:
+  contents: write
+jobs:
+  test-one-frame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip test package
+        run: unzip -o cartoon-world-github-test.zip
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Record runner info
+        run: |
+          mkdir -p cartoon-world-test/result .tmp
+          {
+            echo "run_id=${{ github.run_id }}"
+            echo "sha=${{ github.sha }}"
+            echo "runner_os=${{ runner.os }}"
+            nproc | sed 's/^/cpus=/'
+            free -m | head -2
+            node --version | sed 's/^/node=/'
+            python3 --version | sed 's/^/python=/'
+          } > cartoon-world-test/result/timing.txt
+          cat cartoon-world-test/result/timing.txt
+      - name: npm install
+        working-directory: cartoon-world-test/engine
+        run: |
+          s=$(date +%s)
+          npm install --no-audit --no-fund
+          echo "npm_install_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+      - name: Fetch neon assets
+        working-directory: cartoon-world-test/engine
+        run: |
+          s=$(date +%s)
+          python3 -X utf8 ../tools/fetch_assets.py ../examples/neon.picks.json --to public/assets
+          echo "fetch_assets_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+          du -sm public/assets | awk '{print "assets_mb="$1}' >> ../result/timing.txt
+          find public/assets -type f | wc -l | sed 's/^/assets_files=/' >> ../result/timing.txt
+      - name: Render one neon frame t=3s
+        id: render
+        continue-on-error: true
+        timeout-minutes: 30
+        working-directory: cartoon-world-test/engine
+        env:
+          TMPDIR: ${{ github.workspace }}/.tmp
+        run: |
+          set -o pipefail
+          echo '{"times":[3]}' > props.json
+          s=$(date +%s)
+          npx remotion render src/index.ts neon-stills out/neon --sequence --image-format=jpeg --props=props.json --timeout=240000 --concurrency=1 2>&1 | tee ../result/render.log
+          code=${PIPESTATUS[0]}
+          echo "render_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+          echo "render_exit=$code" >> ../result/timing.txt
+          ls -la out/neon || true
+          exit $code
+      - name: Collect frame
+        if: always()
+        run: |
+          f=$(find cartoon-world-test/engine/out/neon -name '*.jpeg' -o -name '*.jpg' 2>/dev/null | sort | head -1)
+          echo "frame_file=$f" >> cartoon-world-test/result/timing.txt
+          if [ -n "$f" ]; then
+            cp "$f" cartoon-world-test/result/frame-tes-neon-github.jpg
+            stat -c 'frame_bytes=%s' cartoon-world-test/result/frame-tes-neon-github.jpg >> cartoon-world-test/result/timing.txt
+          fi
+          tail -50 cartoon-world-test/result/render.log > cartoon-world-test/result/render-tail.log 2>/dev/null || true
+          cat cartoon-world-test/result/timing.txt >> "$GITHUB_STEP_SUMMARY"
+          cat cartoon-world-test/result/timing.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartoon-world-test-frame
+          path: cartoon-world-test/result/
+          retention-days: 7
+      - name: Commit result back
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B cartoon-world-test-result
+          git add -f cartoon-world-test/result/
+          git commit -m "cartoon-world test frame result run ${{ github.run_id }}" || echo "nothing to commit"
+          git push -f origin HEAD:cartoon-world-test-result
+      - name: Fail if render failed
+        if: steps.render.outcome != 'success'
+        run: |
+          echo "Render step outcome: ${{ steps.render.outcome }}"
+          exit 1
