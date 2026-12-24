@@ -1,0 +1,23 @@
+chunk=0 frames=0-4 render_s=2061
+chunk=1 frames=5-9 render_s=1316
+chunk=10 frames=50-54 render_s=1213
+chunk=11 frames=55-59 render_s=1147
+chunk=12 frames=60-64 render_s=1343
+chunk=13 frames=65-69 render_s=1637
+chunk=14 frames=70-74 render_s=1661
+chunk=2 frames=10-14 render_s=1216
+chunk=3 frames=15-19 render_s=1978
+chunk=4 frames=20-24 render_s=1323
+chunk=5 frames=25-29 render_s=1986
+chunk=6 frames=30-34 render_s=2128
+chunk=7 frames=35-39 render_s=1187
+chunk=8 frames=40-44 render_s=1335
+chunk=9 frames=45-49 render_s=1327
+stills_render_s=856
+run_id=51605857355
+width=1080
+height=1920
+r_frame_rate=25/1
+nb_frames=75
+duration=3.000000
+size=2414565
