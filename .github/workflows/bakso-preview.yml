@@ -1,0 +1,94 @@
+name: bakso-preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/bakso-preview.yml"
+      - "bakso-preview-github.zip"
+permissions:
+  contents: write
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip preview package
+        run: unzip -o bakso-preview-github.zip
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Record runner info
+        run: |
+          mkdir -p bakso-preview/result .tmp
+          {
+            echo "run_id=${{ github.run_id }}"
+            echo "sha=${{ github.sha }}"
+            echo "runner_os=${{ runner.os }}"
+            nproc | sed 's/^/cpus=/'
+            node --version | sed 's/^/node=/'
+            python3 --version | sed 's/^/python=/'
+          } > bakso-preview/result/timing.txt
+          cat bakso-preview/result/timing.txt
+      - name: npm install
+        working-directory: bakso-preview/engine
+        run: |
+          s=$(date +%s)
+          npm install --no-audit --no-fund
+          echo "npm_install_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+      - name: Fetch bakso assets
+        working-directory: bakso-preview/engine
+        run: |
+          s=$(date +%s)
+          python3 -X utf8 ../tools/fetch_assets.py ../bakso.picks.json --to public/assets
+          echo "fetch_assets_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+          du -sm public/assets | awk '{print "assets_mb="$1}' >> ../result/timing.txt
+      - name: Render one bakso still t=2.5s
+        id: render
+        continue-on-error: true
+        timeout-minutes: 45
+        working-directory: bakso-preview/engine
+        env:
+          TMPDIR: ${{ github.workspace }}/.tmp
+        run: |
+          set -o pipefail
+          echo '{"times":[2.5]}' > props.json
+          s=$(date +%s)
+          npx remotion render src/index.ts bakso-adegan1-stills out/bakso --sequence --image-format=jpeg --props=props.json --timeout=240000 --concurrency=1 2>&1 | tee ../result/render.log
+          code=${PIPESTATUS[0]}
+          echo "render_s=$(( $(date +%s) - s ))" >> ../result/timing.txt
+          echo "render_exit=$code" >> ../result/timing.txt
+          ls -la out/bakso || true
+          exit $code
+      - name: Collect preview
+        if: always()
+        run: |
+          f=$(find bakso-preview/engine/out/bakso -name '*.jpeg' -o -name '*.jpg' 2>/dev/null | sort | head -1)
+          echo "frame_file=$f" >> bakso-preview/result/timing.txt
+          if [ -n "$f" ]; then
+            cp "$f" bakso-preview/result/preview-bakso.jpg
+            stat -c 'frame_bytes=%s' bakso-preview/result/preview-bakso.jpg >> bakso-preview/result/timing.txt
+          fi
+          tail -50 bakso-preview/result/render.log > bakso-preview/result/render-tail.log 2>/dev/null || true
+          cat bakso-preview/result/timing.txt >> "$GITHUB_STEP_SUMMARY"
+          cat bakso-preview/result/timing.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bakso-preview
+          path: bakso-preview/result/
+      - name: Commit result to branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan bakso-preview-result
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f bakso-preview/result/
+          git commit -m "bakso preview result run ${{ github.run_id }}" || echo "nothing to commit"
+          git push -f origin bakso-preview-result
+      - name: Fail if render failed
+        if: steps.render.outcome == 'failure'
+        run: exit 1
