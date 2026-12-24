@@ -1230,41 +1230,45 @@ function setTime(rt) {
     }
     const win = BUILD[name];
     if (!win) { obj.visible = true; obj.position.copy(home); continue; }
-    const k = ease(t, win[0], win[1]);
-    obj.visible = k > 0;
+    const raw = seg(t, win[0], win[1]);
+    const k = 1 - Math.pow(1 - raw, 3); // ease-out cepat di awal
+    const settle = raw > 0.75 && raw < 1 ? Math.sin((raw - 0.75) / 0.25 * Math.PI) * 0.35 : 0;
+    obj.visible = raw > 0;
     obj.position.copy(home);
-    if (win[2] === 'naik') obj.position.y = home.y - (1 - k) * 13;
-    if (win[2] === 'turun') obj.position.y = home.y + (1 - k) * 17;
+    if (win[2] === 'naik') obj.position.y = home.y - (1 - k) * 13 + settle;
+    if (win[2] === 'turun') obj.position.y = home.y + (1 - k) * 17 - settle;
   }
   columns.visible = !hook && t > 62 && t < 86;
-  if (columns.visible) columns.position.y = -11 * (1 - ease(t, 62, 67));
+  if (columns.visible) columns.position.y = -11 * Math.pow(1 - seg(t, 61, 64.5), 3);
   // pondasi: pancang turun, pile cap muncul, balok cincin, balok miring
   foundation.visible = !hook && t > 56;
   if (foundation.visible) {
-    const pileK = ease(t, 56, 62);
-    const capK = ease(t, 60, 64);
+    const pileK = seg(t, 56, 60);
+    const capK = seg(t, 58.5, 61.5);
     for (let i = 0; i < pilePos.length; i++) {
       const [x, z, delay] = pilePos[i];
-      const k = clamp01(pileK * 1.4 - delay * 0.4);
-      dummy.position.set(x, lerp(10, -2.6, smooth(k)), z);
+      const k = clamp01(pileK * 1.7 - delay * 0.7);
+      const bounce = k >= 1 ? Math.abs(Math.sin((pileK * 1.7 - delay * 0.7 - 1) * 14)) * Math.max(0, 0.5 - (pileK * 1.7 - delay * 0.7 - 1)) : 0;
+      dummy.position.set(x, lerp(13, -2.6, k * k) + bounce, z);
       dummy.scale.set(1, 1, 1);
       dummy.rotation.set(0, 0, 0);
       dummy.updateMatrix();
       piles.setMatrixAt(i, dummy.matrix);
-      const ck = clamp01(capK * 1.4 - delay * 0.4);
-      dummy.position.set(x, lerp(-1.2, 0.85, smooth(ck)), z);
-      dummy.scale.setScalar(Math.max(ck, 0.001));
+      const ck = clamp01(capK * 1.7 - delay * 0.7);
+      const pop = ck <= 0 ? 0.001 : 1 + Math.sin(Math.min(1, ck) * Math.PI) * 0.25;
+      dummy.position.set(x, lerp(-1.2, 0.85, 1 - Math.pow(1 - ck, 3)), z);
+      dummy.scale.setScalar(Math.max(ck, 0.001) * pop);
       dummy.updateMatrix();
       caps.setMatrixAt(i, dummy.matrix);
     }
     piles.instanceMatrix.needsUpdate = true;
     caps.instanceMatrix.needsUpdate = true;
-    beamLow.visible = t > 61;
-    beamLow.position.y = -3.2 * (1 - ease(t, 61, 65));
+    beamLow.visible = t > 59.5;
+    beamLow.position.y = -3.2 * Math.pow(1 - seg(t, 59.5, 62), 3);
     beamMid.visible = t > 69;
-    beamMid.position.y = -11 * (1 - ease(t, 69, 73));
+    beamMid.position.y = -11 * Math.pow(1 - seg(t, 69, 71.5), 3);
     rakers.visible = t > 71 && t < 88;
-    if (rakers.visible) rakers.position.y = -13 * (1 - ease(t, 71, 75));
+    if (rakers.visible) rakers.position.y = -13 * Math.pow(1 - seg(t, 71, 73.5), 3);
   }
 
   // lahan rawa -> geotextile -> timbunan -> plaza
@@ -1275,7 +1279,7 @@ function setTime(rt) {
     const k = ease(t, 23, 27) * (1 - ease(t, 40, 44));
     soilPanel.position.y = 9.5 - (1 - k) * 16;
   }
-  const pvdK = hook ? 0 : ease(t, 40, 54);
+  const pvdK = hook ? 0 : seg(t, 40, 50);
   pvd.visible = pvdK > 0 && t < 62;
   if (pvd.visible) {
     for (let i = 0; i < PVD_N; i++) {
