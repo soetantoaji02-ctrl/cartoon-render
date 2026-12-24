@@ -1,0 +1,13 @@
+run_id=51595947127
+sha=c4086dcc6a86ed27f00d911d25ff9f95a002c764
+runner_os=Linux
+cpus=4
+node=v20.20.2
+python=Python 3.12.16
+npm_install_s=12
+fetch_assets_s=6
+assets_mb=75
+render_s=258
+render_exit=0
+frame_file=bakso-preview/engine/out/bakso/element-0.jpeg
+frame_bytes=219250
