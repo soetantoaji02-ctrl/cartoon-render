@@ -1,0 +1,9 @@
+run_id=51603905449
+sha=c432db91b04154a43f78306d9ca07f718c5109ef
+runner_os=Linux
+cpus=4
+node=v20.20.2
+python=Python 3.12.16
+npm_install_s=11
+fetch_assets_s=5
+assets_mb=75
