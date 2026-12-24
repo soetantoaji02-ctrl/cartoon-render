@@ -541,27 +541,55 @@ scene.add(swamp);
   swamp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
 }
 
-// panel potongan tanah (lapisan lempung danau purba)
+// panel penampang tanah miring seperti galian, berlabel lapisan + kedalaman
 const soilPanel = new THREE.Group();
 {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 460;
+  const x = c.getContext('2d');
   const layers = [
-    [0x6d8f4e, 1.2], [0x8a6b48, 2.4], [0xa08b62, 3.6],
-    [0x7d7466, 4.6], [0x5f5a52, 4.2], [0x4c463f, 3.4],
+    ['#6d8f4e', 0.07, 'RUMPUT'], ['#8a6b48', 0.16, 'TANAH'],
+    ['#a08b62', 0.24, 'LEMPUNG LUNAK'], ['#7d7466', 0.24, 'LEMPUNG DANAU PURBA'],
+    ['#4c463f', 0.29, 'TANAH KERAS'],
   ];
-  let y = 0;
-  for (const [color, h] of layers) {
-    const slab = box(64, h, 3.2, color);
-    slab.position.y = y - h / 2;
-    soilPanel.add(slab);
-    y -= h;
+  let yy = 0;
+  x.font = 'bold 34px Arial';
+  for (const [color, frac, label] of layers) {
+    const h = frac * 460;
+    x.fillStyle = color;
+    x.fillRect(0, yy, 1024, h);
+    x.fillStyle = 'rgba(255,255,255,0.92)';
+    x.fillText(label, 28, yy + h / 2 + 12);
+    yy += h;
   }
   // garis air tanah
-  const water = box(64, 0.35, 3.35, 0x4d94c4, { roughness: 0.2 });
-  water.position.y = -6.4;
-  soilPanel.add(water);
-  soilPanel.position.set(-6, 19.8, 44);
-  soilPanel.rotation.y = 0.42;
-  soilPanel.scale.set(0.82, 1, 1);
+  x.fillStyle = '#4d94c4';
+  x.fillRect(0, 460 * 0.47, 1024, 8);
+  x.fillStyle = '#dff2ff';
+  x.fillText('AIR TANAH', 28, 460 * 0.47 - 14);
+  // panah kedalaman 30 meter di kanan
+  x.strokeStyle = '#ffffff';
+  x.lineWidth = 7;
+  x.beginPath(); x.moveTo(950, 16); x.lineTo(950, 444); x.stroke();
+  x.beginPath(); x.moveTo(928, 420); x.lineTo(950, 448); x.lineTo(972, 420); x.stroke();
+  x.fillStyle = '#ffffff';
+  x.font = 'bold 44px Arial';
+  x.save();
+  x.translate(905, 250); x.rotate(-Math.PI / 2);
+  x.textAlign = 'center';
+  x.fillText('30 METER', 0, 0);
+  x.restore();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const face = new THREE.Mesh(
+    new THREE.PlaneGeometry(48, 21.5),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 })
+  );
+  face.position.z = 1.05;
+  const back = box(48, 21.5, 2, 0x5a4a38);
+  soilPanel.add(back, face);
+  soilPanel.position.set(-6, 9.5, 42);
+  soilPanel.rotation.set(-0.46, 0.22, 0);
 }
 scene.add(soilPanel);
 
@@ -1245,7 +1273,7 @@ function setTime(rt) {
   soilPanel.visible = !hook && t > 23 && t < 44;
   if (soilPanel.visible) {
     const k = ease(t, 23, 27) * (1 - ease(t, 40, 44));
-    soilPanel.position.y = 19.8 - (1 - k) * 22;
+    soilPanel.position.y = 9.5 - (1 - k) * 16;
   }
   const pvdK = hook ? 0 : ease(t, 40, 54);
   pvd.visible = pvdK > 0 && t < 62;
