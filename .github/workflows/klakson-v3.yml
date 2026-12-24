@@ -1,0 +1,130 @@
+name: klakson-v3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/klakson-v3.yml"
+permissions:
+  contents: write
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - name: Download package and install
+        run: |
+          curl -fsSL "https://muse.ai/files/1593879513799291/2247749659421648/aow2od6dx6e3p03qiqgdaime/paket-klakson-bohong-visual-test-v3.zip" -o pkg.zip
+          mkdir -p pkg && unzip -q -o pkg.zip -d pkg
+          cd pkg/klakson-bohong-visual-test-v3/cartoon-world/engine
+          npm install --no-audit --no-fund
+      - name: Render 3 stills
+        working-directory: pkg/klakson-bohong-visual-test-v3/cartoon-world/engine
+        env:
+          TMPDIR: ${{ github.workspace }}/.tmp
+        run: |
+          mkdir -p "$TMPDIR" out/stills
+          echo '{"times":[0.4,1.5,2.7]}' > props.json
+          s=$(date +%s)
+          npx remotion render src/index.ts klakson-stills out/stills --sequence --image-format=jpeg --jpeg-quality=95 --props=props.json --timeout=240000 --concurrency=1
+          echo "stills_render_s=$(( $(date +%s) - s ))" | tee out/stills/timing-stills.txt
+          ls -la out/stills
+          test "$(ls out/stills/*.jpeg | wc -l)" = "3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klakson-v3-stills
+          path: pkg/klakson-bohong-visual-test-v3/cartoon-world/engine/out/stills/
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {chunk: 0, start: 0, end: 4}
+          - {chunk: 1, start: 5, end: 9}
+          - {chunk: 2, start: 10, end: 14}
+          - {chunk: 3, start: 15, end: 19}
+          - {chunk: 4, start: 20, end: 24}
+          - {chunk: 5, start: 25, end: 29}
+          - {chunk: 6, start: 30, end: 34}
+          - {chunk: 7, start: 35, end: 39}
+          - {chunk: 8, start: 40, end: 44}
+          - {chunk: 9, start: 45, end: 49}
+          - {chunk: 10, start: 50, end: 54}
+          - {chunk: 11, start: 55, end: 59}
+          - {chunk: 12, start: 60, end: 64}
+          - {chunk: 13, start: 65, end: 69}
+          - {chunk: 14, start: 70, end: 74}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - name: Download package and install
+        run: |
+          curl -fsSL "https://muse.ai/files/1593879513799291/2247749659421648/aow2od6dx6e3p03qiqgdaime/paket-klakson-bohong-visual-test-v3.zip" -o pkg.zip
+          mkdir -p pkg && unzip -q -o pkg.zip -d pkg
+          cd pkg/klakson-bohong-visual-test-v3/cartoon-world/engine
+          npm install --no-audit --no-fund
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }}
+        working-directory: pkg/klakson-bohong-visual-test-v3/cartoon-world/engine
+        env:
+          TMPDIR: ${{ github.workspace }}/.tmp
+        run: |
+          mkdir -p "$TMPDIR" out/raw out/frames
+          s=$(date +%s)
+          npx remotion render src/index.ts klakson-gerak out/raw --sequence --image-format=png --frames=${{ matrix.start }}-${{ matrix.end }} --timeout=240000 --concurrency=1
+          echo "chunk=${{ matrix.chunk }} frames=${{ matrix.start }}-${{ matrix.end }} render_s=$(( $(date +%s) - s ))" | tee out/frames/timing-chunk-${{ matrix.chunk }}.txt
+          ls -la out/raw
+          i=${{ matrix.start }}
+          for f in $(ls out/raw/*.png | sort -V); do
+            printf -v name "frame-%04d.png" "$i"
+            cp "$f" "out/frames/$name"
+            i=$((i+1))
+          done
+          ls -la out/frames
+          test "$(ls out/frames/*.png | wc -l)" = "5"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klakson-v3-frames-${{ matrix.chunk }}
+          path: pkg/klakson-bohong-visual-test-v3/cartoon-world/engine/out/frames/
+  combine:
+    needs: [stills, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: klakson-v3-*
+          path: dl
+          merge-multiple: true
+      - name: Encode MP4 and collect result
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          mkdir -p klakson-v3/result/klakson-v3-stills
+          ls dl
+          test "$(ls dl/frame-*.png | wc -l)" = "75"
+          ffmpeg -y -framerate 25 -i dl/frame-%04d.png -c:v libx264 -pix_fmt yuv420p -r 25 -crf 18 -movflags +faststart klakson-v3/result/klakson-v3-gerak-3detik.mp4
+          cp dl/*.jpeg klakson-v3/result/klakson-v3-stills/
+          cat dl/timing-*.txt > klakson-v3/result/timing.txt || true
+          echo "run_id=${{ github.run_id }}" >> klakson-v3/result/timing.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=noprint_wrappers=1 klakson-v3/result/klakson-v3-gerak-3detik.mp4 | tee -a klakson-v3/result/timing.txt
+          ls -laR klakson-v3/result
+          cat klakson-v3/result/timing.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klakson-v3-result
+          path: klakson-v3/result/
+      - name: Commit result to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan klakson-v3-result
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f klakson-v3/result/
+          git commit -m "klakson v3 result run ${{ github.run_id }}"
+          git push -f origin klakson-v3-result
